@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0
+
+- **Breaking:** Upgrade `sass-embedded` to v2, which uses Dart Sass 2.0. This removes the legacy JavaScript API, removes deprecated global color functions, stops implicitly adding the current working directory to `loadPaths`, and changes several other Sass language behaviors.
+- Update development dependencies.
+- Update tests for Dart Sass 2.0 and fix ESLint issues from the updated `eslint-plugin-unicorn`.
+
 ## 1.1.3
 
 - Update packages.

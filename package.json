@@ -1,6 +1,6 @@
 {
 	"name": "@blakedarlin/gulp-sass",
-	"version": "1.1.4",
+	"version": "2.0.0",
 	"description": "Gulp plugin for sass/sass-embedded",
 	"type": "module",
 	"main": "index.js",
@@ -30,23 +30,23 @@
 	"dependencies": {
 		"plugin-error": "^2.0.1",
 		"replace-ext": "^2.0.0",
-		"streamx": "^2.28.0",
-		"sass-embedded": "^1.100.0",
+		"streamx": "^2.28.1",
+		"sass-embedded": "^2.1.0",
 		"vinyl-sourcemaps-apply": "^0.2.1"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@swc/core": "^1.15.47",
+		"@swc/core": "^1.16.31",
 		"@swc/jest": "^0.2.39",
-		"eslint": "^10.8.1",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-import-x": "^4.17.1",
-		"eslint-plugin-jest": "^29.16.0",
-		"eslint-plugin-unicorn": "^73.0.0",
-		"globals": "^17.9.0",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-import-x": "^4.20.3",
+		"eslint-plugin-jest": "^29.18.2",
+		"eslint-plugin-unicorn": "^81.0.2",
+		"globals": "^17.15.0",
 		"gulp": "^5.0.1",
-		"jest": "^30.4.2",
-		"prettier": "^3.9.6",
+		"jest": "^30.5.2",
+		"prettier": "^3.10.3",
 		"vinyl": "^3.0.1"
 	}
 }

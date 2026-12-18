@@ -15,19 +15,17 @@ import { pathToFileURL } from 'node:url';
 const PLUGIN_NAME = 'gulp-sass-embedded';
 
 /**
- * Constructs the arguments needed to compile a Sass file.
- * @param {Vinyl} file - The Vinyl file object representing the Sass file.
- * @param {object} options - Options to customize Sass compilation.
- * @returns {Array} - An array with the Sass code string and options.
- */
+Constructs the arguments needed to compile a Sass file.
+@param {Vinyl} file - The Vinyl file object representing the Sass file.
+@param {object} options - Options to customize Sass compilation.
+@returns {Array} - An array with the Sass code string and options.
+*/
 export const createCompileArguments = (file, options = {}) => {
-	const {
-		path = '',
-		extname = '',
-		dirname = '',
-		contents = '',
-		sourceMap = false,
-	} = file || {};
+	const path = file?.path ?? '';
+	const extname = file?.extname ?? '';
+	const dirname = file?.dirname ?? '';
+	const contents = file?.contents ?? '';
+	const sourceMap = file?.sourceMap ?? false;
 	const { loadPaths = [] } = options;
 	let fileSyntax;
 
@@ -83,10 +81,10 @@ export const formatSassError = (error) => {
 };
 
 /**
- * Transforms Vinyl file streams by compiling Sass to CSS.
- * @param {object} options - Compilation options for the Sass compiler.
- * @returns {Transform} - A stream transform object for Sass compilation.
- */
+Transforms Vinyl file streams by compiling Sass to CSS.
+@param {object} options - Compilation options for the Sass compiler.
+@returns {Transform} - A stream transform object for Sass compilation.
+*/
 const gulpSassEmbedded = (options = {}) => {
 	let compiler;
 

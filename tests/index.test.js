@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-null */
 /* eslint-disable unicorn/prefer-module */
-import gulp from 'gulp';
+import { src } from 'gulp';
 import { Transform } from 'streamx';
 import Vinyl from 'vinyl';
 import replaceExtension from 'replace-ext';
@@ -77,11 +77,11 @@ const writeFileToStream = async (stream, files) => {
 	});
 };
 
-const getCompiledAndExpected = (cssFile, expectedName) => {
+const getCompiledAndExpected = (cssFile, expectedName = cssFile.path) => {
 	const expectedPath = path.join(
 		__dirname,
 		'expected',
-		replaceExtension(path.basename(expectedName || cssFile.path), '.css'),
+		replaceExtension(path.basename(expectedName), '.css'),
 	);
 	const expected = fs.readFileSync(expectedPath, 'utf8').trim();
 	const actual = cssFile.contents.toString().trim();
@@ -208,7 +208,7 @@ describe('createCompileArguments', () => {
 
 		const options = {
 			loadPaths: ['/custom/path'],
-			outputStyle: 'compressed',
+			style: 'compressed',
 		};
 
 		const result = createCompileArguments(mockFile, options);
@@ -217,7 +217,7 @@ describe('createCompileArguments', () => {
 		expect(result[0]).toBe('body { color: red; }');
 		expect(result[1]).toEqual({
 			loadPaths: expect.arrayContaining(['/path/to', '/custom/path']),
-			outputStyle: 'compressed',
+			style: 'compressed',
 			url: new URL('file:///path/to/styles.scss'),
 			sourceMap: true,
 			sourceMapIncludeSources: true,
@@ -245,10 +245,12 @@ describe('createCompileArguments', () => {
 		testExtension('.less', 'scss'); // Default case
 	});
 
-	it('handles null file', () => {
-		const result = createCompileArguments(null);
-		expect(result[0]).toBe('');
-		expect(result[1].loadPaths).toEqual([]);
+	it('handles null or undefined file', () => {
+		for (const file of [null, undefined]) {
+			const result = createCompileArguments(file);
+			expect(result[0]).toBe('');
+			expect(result[1].loadPaths).toEqual([]);
+		}
 	});
 });
 
@@ -382,6 +384,17 @@ describe('async compile', () => {
 		await expect(writeFileToStream(stream, invalidFile)).rejects.toThrow(
 			'Expected expression',
 		);
+	});
+
+	it('reports functions removed in Dart Sass 2.0', async () => {
+		const removedFunctionFile = createVinyl(
+			'removed-function.scss',
+			"@use 'sass:color';\nbody { color: color.red(#fff); }",
+		);
+
+		await expect(
+			writeFileToStream(stream, removedFunctionFile),
+		).rejects.toThrow('color.red() is no longer supported');
 	});
 
 	it('gets a sass error object', async () => {
@@ -563,7 +576,7 @@ describe('async compile', () => {
 			});
 
 		await new Promise((resolve, reject) => {
-			gulp.src('inheritance.scss', {
+			src('inheritance.scss', {
 				cwd: path.join(__dirname, 'scss'),
 				sourcemaps: true,
 			})
